@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catat Pengeluaran</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;color:#12294D;
+    background:linear-gradient(170deg,#1B4A8F,#0E2A5C);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #box{display:none;width:min(420px,92vw);background:#fff;border-radius:16px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  h1{font-size:20px;margin:0 0 6px}
+  p{margin:0 0 14px;color:#667A99;font-size:15px;line-height:1.45}
+  input{width:100%;box-sizing:border-box;padding:14px;border:1px solid #DCE5F1;border-radius:10px;background:#F4F7FB;font-size:16px;color:#12294D}
+  button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:8px;background:#1CA7EC;color:#fff;font-size:17px;font-weight:600}
+  #msg{margin-top:10px;font-size:14px;color:#FF5A44;min-height:1px}
+</style>
+</head>
+<body>
+<div id="box">
+  <h1>Catat Pengeluaran</h1>
+  <p>Tempel link aplikasi (berakhiran /exec) dari Apps Script milikmu. Cukup sekali, nanti tersimpan di HP.</p>
+  <input id="url" type="text" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+  <div id="msg"></div>
+  <button id="go">Buka aplikasi</button>
+</div>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const valid = u => /^https:\/\/script\.google\.com\/.+\/exec$/.test(u);
+  let st = null; try { st = localStorage; } catch (e) {}
+  const go = u => location.replace(u + (u.indexOf('?') < 0 ? '?' : '&') + 'app=1');
+  const q = new URLSearchParams(location.search);
+  const incoming = q.get('set');
+  let url = null;
+  if (incoming && valid(incoming)) { try { st.setItem('execUrl', incoming); } catch (e) {} url = incoming; }
+  else if (!q.get('reset')) { try { url = st.getItem('execUrl'); } catch (e) {} }
+  if (url && valid(url)) { go(url); return; }
+  $('box').style.display = 'block';
+  try { $('url').value = st.getItem('execUrl') || ''; } catch (e) {}
+  $('go').onclick = () => {
+    const u = $('url').value.trim();
+    if (!valid(u)) { $('msg').textContent = 'Link harus dari Apps Script dan berakhiran /exec.'; return; }
+    try { st.setItem('execUrl', u); } catch (e) {}
+    go(u);
+  };
+})();
+</script>
+</body>
+</html>

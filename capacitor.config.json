@@ -1,0 +1,11 @@
+{
+  "appId": "com.pribadi.catatpengeluaran",
+  "appName": "Catat Pengeluaran",
+  "webDir": "www",
+  "server": {
+    "allowNavigation": ["script.google.com", "*.google.com", "*.googleusercontent.com"]
+  },
+  "android": {
+    "appendUserAgent": "CatatApk"
+  }
+}
